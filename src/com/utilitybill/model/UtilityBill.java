@@ -19,7 +19,7 @@ public class UtilityBill implements Billable {
 
     public double calculateTotal() {
        int units = unitsConsumed;
-       double amount = 0.0;
+       double amount ;
        if (units <=100){
            amount = units*1.0;
        }
@@ -34,16 +34,17 @@ public class UtilityBill implements Billable {
        return totalAmount;
     }
     public String generateReceipt(){
-        return String.format(
-                "\n=========== DIGITAL RECEIPT ===========\n" +
-                        "Customer Name   : %s\n" +
-                        "Previous Reading: %d\n" +
-                        "Current Reading : %d\n" +
-                        "Units Consumed  : %d\n" +
-                        "Base AMount($)  :%.2f\n"+
-                        "Tax(10%%) ($)   :%.2f\n"+
-                        "Total Amount ($): %.2f\n" +
-                        "=======================================\n",
+        return String.format("""
+                   =========== DIGITAL RECEIPT =========== +
+                         Customer Name   : %s
+                         Previous Reading: %d
+                         Current Reading : %d
+                         Units Consumed  : %d
+                         Base AMount($)  : %.2f
+                         Tax(10%%) ($)   : %.2f
+                         Total Amount ($): %.2f
+                   ======================================="
+                   """,
                 customerName,
                 previousReading,
                 currentReading,
